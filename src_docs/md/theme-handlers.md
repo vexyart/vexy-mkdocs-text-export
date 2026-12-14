@@ -10,12 +10,12 @@ The plugin picks a handler by the `theme.name` value in `mkdocs.yml`. It
 replaces hyphens in the name with underscores and looks for a module of that
 name in `mkdocs_text_export_plugin/themes/`.
 
-| `theme.name` | Handler module | What the handler adds |
-|---|---|---|
-| `mkdocs` | `mkdocs` | `<link href="…" rel="alternate" title="Text export"/>` in `<head>` |
-| `material` | `material` | A download button inside `<article class="md-content__inner md-typeset">` |
-| `cinder` | `cinder` | A small "Open text" link at the start of `<footer>` |
-| Any other name | `generic` | The same `<head>` link as `mkdocs` |
+| `theme.name`   | Handler module | What the handler adds                                                     |
+| -------------- | -------------- | ------------------------------------------------------------------------- |
+| `mkdocs`       | `mkdocs`       | `<link href="…" rel="alternate" title="Text export"/>` in `<head>`        |
+| `material`     | `material`     | A download button inside `<article class="md-content__inner md-typeset">` |
+| `cinder`       | `cinder`       | A small "Open text" link at the start of `<footer>`                       |
+| Any other name | `generic`      | The same `<head>` link as `mkdocs`                                        |
 
 When no module matches, the plugin prints a message such as
 `Could not load theme handler readthedocs: No module named 'mkdocs_text_export_plugin.themes.readthedocs'`
@@ -23,9 +23,9 @@ and uses `generic`. The message is printed outside the MkDocs logger, so it does
 not count as a warning in `mkdocs build --strict`.
 
 !!! note
-    The package also contains `themes/basictheme.py`, which adds the same head
-    link. A theme named `basic` looks for `themes/basic.py`, does not find it,
-    and ends up with `generic`, so the result is the same.
+The package also contains `themes/basictheme.py`, which adds the same head
+link. A theme named `basic` looks for `themes/basic.py`, does not find it,
+and ends up with `generic`, so the result is the same.
 
 ### The `material` button
 
@@ -65,34 +65,34 @@ plugin never calls it, so a custom handler does not need it.
 
 1. Create a file in your project, for example `text_link.py`:
 
-    ```python
-    from bs4 import BeautifulSoup
+   ```python
+   from bs4 import BeautifulSoup
 
 
-    def modify_html(html: str, href: str) -> str:
-        """Add a visible link to the text copy at the end of the main content."""
-        soup = BeautifulSoup(html, "html.parser")
-        main = soup.find("main") or soup.body
-        if main is not None:
-            p = soup.new_tag("p")
-            a = soup.new_tag("a", href=href)
-            a.string = "Plain-text version"
-            p.append(a)
-            main.append(p)
-        return str(soup)
-    ```
+   def modify_html(html: str, href: str) -> str:
+       """Add a visible link to the text copy at the end of the main content."""
+       soup = BeautifulSoup(html, "html.parser")
+       main = soup.find("main") or soup.body
+       if main is not None:
+           p = soup.new_tag("p")
+           a = soup.new_tag("a", href=href)
+           a.string = "Plain-text version"
+           p.append(a)
+           main.append(p)
+       return str(soup)
+   ```
 
-    `beautifulsoup4` is already installed, because the plugin depends on it.
+   `beautifulsoup4` is already installed, because the plugin depends on it.
 
-2. Point `theme_handler_path` at the file:
+1. Point `theme_handler_path` at the file:
 
-    ```yaml
-    plugins:
-      - text-export:
-          theme_handler_path: text_link.py
-    ```
+   ```yaml
+   plugins:
+     - text-export:
+         theme_handler_path: text_link.py
+   ```
 
-3. Run `mkdocs build` from the folder that contains `text_link.py`. The path is
+1. Run `mkdocs build` from the folder that contains `text_link.py`. The path is
    resolved against the current working directory, not against the location of
    `mkdocs.yml`.
 

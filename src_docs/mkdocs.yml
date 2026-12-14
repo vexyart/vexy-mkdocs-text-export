@@ -45,15 +45,17 @@ markdown_extensions:
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true}
 plugins:
-  - search
-nav:
-  - Home: index.md
-  - Installation: installation.md
-  - Quick start: quickstart.md
-  - Configuration: configuration.md
-  - Output format: output.md
-  - Theme handlers: theme-handlers.md
-  - Architecture: architecture.md
-  - Troubleshooting: troubleshooting.md
-  - Contributing: contributing.md
-  - Changelog: changelog.md
+  - materialx/meta
+  - materialx/tags
+  - awesome-nav
+  - autorefs
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [..]
+          options:
+            allow_inspection: false
+            docstring_style: null
+            show_root_heading: true
+            show_source: true
+  - materialx/search

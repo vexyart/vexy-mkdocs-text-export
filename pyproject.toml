@@ -11,36 +11,31 @@ description = "An MkDocs plugin to export content pages as plain-text or Markdow
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-authors = [
-    {name = "Adam Twardoch", email = "adam+github@twardoch.com"},
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Framework :: MkDocs",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Information Technology",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Documentation",
-    "Topic :: Software Development :: Documentation",
-    "Topic :: Text Processing :: Markup",
+  "Development Status :: 4 - Beta",
+  "Framework :: MkDocs",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Text Processing :: Markup",
 ]
 keywords = ["mkdocs", "txt", "plaintext", "markdown", "export"]
-dependencies = [
-    "mkdocs>=1.5.0",
-    "html22text>=1.0.1",
-]
+dependencies = ["mkdocs>=1.5.0", "html22text>=1.0.1"]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0",
-    "pytest-cov>=4.1",
-    "ruff>=0.6",
-    "mypy>=1.8",
-    "mkdocs-material",
+  "pytest>=8.0",
+  "pytest-cov>=4.1",
+  "ruff>=0.6",
+  "mypy>=1.8",
+  "mkdocs-material",
 ]
 
 [project.urls]
@@ -64,18 +59,16 @@ packages = ["mkdocs_text_export_plugin"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/mkdocs_text_export_plugin",
-    "/tests",
-    "/README.md",
-    "/CHANGELOG.md",
-    "/LICENSE",
+  "/mkdocs_text_export_plugin",
+  "/tests",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = [
-    "ignore::DeprecationWarning",
-]
+filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 100

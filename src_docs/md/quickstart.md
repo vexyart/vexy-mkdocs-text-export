@@ -12,23 +12,24 @@ writes.
 ## Add the plugin
 
 1. Open `mkdocs.yml`.
-2. Add `text-export` to the `plugins` list. Put it last, so it sees the HTML
+
+1. Add `text-export` to the `plugins` list. Put it last, so it sees the HTML
    after every other plugin has changed it:
 
-    ```yaml
-    plugins:
-      - search
-      - text-export
-    ```
+   ```yaml
+   plugins:
+     - search
+     - text-export
+   ```
 
-    When you add a `plugins` list, MkDocs no longer enables `search` for you,
-    so keep `search` in the list if you want it.
+   When you add a `plugins` list, MkDocs no longer enables `search` for you,
+   so keep `search` in the list if you want it.
 
-3. Build the site:
+1. Build the site:
 
-    ```bash
-    mkdocs build
-    ```
+   ```bash
+   mkdocs build
+   ```
 
 MkDocs writes the site into `site/`, and the plugin adds one `.txt` file per page.
 

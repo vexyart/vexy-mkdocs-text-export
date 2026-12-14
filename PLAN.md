@@ -14,6 +14,7 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 ## Current State Analysis
 
 ### Strengths
+
 - Core functionality works well for basic text/markdown export
 - Good test coverage for the main plugin
 - Clean plugin architecture following MkDocs conventions
@@ -21,25 +22,30 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 - Well-documented configuration options
 
 ### Weaknesses
+
 1. **Code Quality Issues**
+
    - Syntax errors in docs/theme-handler/cinder.py (duplicate code, malformed functions)
    - Incomplete type hints in some modules
    - Inconsistent error handling and logging patterns
    - Import of weasyprint in plugin.py that's not used
 
-2. **Deployment Challenges**
+1. **Deployment Challenges**
+
    - Dependency on GitHub-hosted html22text makes pip installation fragile
    - No pyproject.toml for modern Python packaging
    - Missing MANIFEST.in for proper package distribution
    - No Docker support for isolated environments
 
-3. **Testing Gaps**
+1. **Testing Gaps**
+
    - No tests for theme handlers
    - Missing integration tests with real MkDocs builds
    - No performance benchmarks
    - Limited error condition testing
 
-4. **Documentation Limitations**
+1. **Documentation Limitations**
+
    - No API reference documentation
    - Missing practical examples for custom theme handlers
    - No troubleshooting guide
@@ -52,6 +58,7 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 **Problem**: The docs/theme-handler/cinder.py file has syntax errors and duplicate code that could confuse users trying to create custom handlers.
 
 **Solution**:
+
 ```python
 # Fix the cinder.py example by:
 1. Removing duplicate function definitions
@@ -61,6 +68,7 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 ```
 
 **Implementation**:
+
 - Review and fix the example theme handler
 - Ensure it follows the same pattern as built-in handlers
 - Add inline comments explaining each section
@@ -70,6 +78,7 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 **Problem**: The plugin imports weasyprint but never uses it, creating unnecessary dependencies.
 
 **Solution**:
+
 - Remove the weasyprint import from plugin.py
 - Audit all imports across the codebase
 - Update requirements.txt accordingly
@@ -79,12 +88,15 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 **Problem**: The GitHub dependency for html22text makes installation unreliable.
 
 **Solution**:
+
 1. **Option A (Preferred)**: Vendor html22text into the project
+
    - Copy the html22text code into mkdocs_text_export_plugin/vendor/
    - Update imports to use the vendored version
    - Remove GitHub dependency from requirements.txt
 
-2. **Option B**: Create a proper release of html22text on PyPI
+1. **Option B**: Create a proper release of html22text on PyPI
+
    - Work with the html22text maintainer
    - Or fork and maintain our own PyPI package
 
@@ -93,6 +105,7 @@ This document outlines a comprehensive plan to improve the mkdocs-text-export-pl
 ### 2.1 Modernize Python Packaging
 
 **Create pyproject.toml**:
+
 ```toml
 [build-system]
 requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
@@ -136,6 +149,7 @@ write_to = "mkdocs_text_export_plugin/_version.py"
 ```
 
 **Create MANIFEST.in**:
+
 ```
 include README.md
 include LICENSE
@@ -152,6 +166,7 @@ global-exclude .DS_Store
 ### 2.2 Add Pre-commit Hooks
 
 **Create .pre-commit-config.yaml**:
+
 ```yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -187,6 +202,7 @@ repos:
 ### 3.1 Add Theme Handler Tests
 
 Create `tests/test_theme_handlers.py`:
+
 ```python
 import pytest
 from mkdocs_text_export_plugin.themes import material, cinder, generic
@@ -207,6 +223,7 @@ def test_custom_theme_handler_loading():
 ### 3.2 Add Integration Tests
 
 Create `tests/test_integration.py`:
+
 ```python
 def test_full_mkdocs_build():
     """Test plugin with a real MkDocs build"""
@@ -224,6 +241,7 @@ def test_multiple_themes():
 ### 3.3 Add Performance Benchmarks
 
 Create `tests/test_performance.py`:
+
 ```python
 def test_conversion_speed():
     """Benchmark conversion performance"""
@@ -237,6 +255,7 @@ def test_conversion_speed():
 ### 4.1 Improved Configuration System
 
 **Add configuration validation**:
+
 ```python
 class MdTxtExportPlugin(BasePlugin):
     config_scheme = (
@@ -256,6 +275,7 @@ class MdTxtExportPlugin(BasePlugin):
 ### 4.2 CLI Tool for Standalone Usage
 
 Create `mkdocs_text_export_plugin/cli.py`:
+
 ```python
 import click
 
@@ -272,6 +292,7 @@ def convert(input, output, format):
 ### 4.3 Plugin Hooks for Extensibility
 
 **Add extension points**:
+
 ```python
 class MdTxtExportPlugin(BasePlugin):
     def on_pre_convert(self, html, page, config):
@@ -290,6 +311,7 @@ class MdTxtExportPlugin(BasePlugin):
 ### 5.1 API Reference Documentation
 
 Generate API docs using:
+
 - mkdocstrings for automatic API documentation
 - Proper docstrings for all public methods
 - Type hints for better documentation
@@ -297,6 +319,7 @@ Generate API docs using:
 ### 5.2 User Guide Improvements
 
 Create new documentation pages:
+
 - `docs/docs/quickstart.md` - Getting started quickly
 - `docs/docs/troubleshooting.md` - Common issues and solutions
 - `docs/docs/examples.md` - Real-world usage examples
@@ -306,6 +329,7 @@ Create new documentation pages:
 ### 5.3 Example Projects
 
 Create `examples/` directory with:
+
 - Basic MkDocs site with text export
 - Custom theme handler example
 - Multi-language documentation example
@@ -316,6 +340,7 @@ Create `examples/` directory with:
 ### 6.1 Docker Support
 
 Create `Dockerfile`:
+
 ```dockerfile
 FROM python:3.10-slim
 
@@ -331,6 +356,7 @@ RUN pip install --no-cache-dir -e .
 ```
 
 Create `docker-compose.yml`:
+
 ```yaml
 version: '3.8'
 services:
@@ -344,6 +370,7 @@ services:
 ### 6.2 Enhanced CI/CD
 
 Update `.github/workflows/ci.yml`:
+
 - Add Docker build tests
 - Add integration tests
 - Add performance benchmarks
@@ -355,6 +382,7 @@ Update `.github/workflows/ci.yml`:
 ### 7.1 Parallel Processing
 
 Implement concurrent page processing:
+
 ```python
 from concurrent.futures import ThreadPoolExecutor
 
@@ -371,6 +399,7 @@ class Renderer:
 ### 7.2 Output Format Plugins
 
 Create extensible output format system:
+
 ```python
 class OutputFormat(ABC):
     @abstractmethod
@@ -393,6 +422,7 @@ class JSONFormat(OutputFormat):
 ### 7.3 Smart Content Extraction
 
 Add intelligent content extraction:
+
 - Automatic table of contents generation
 - Metadata extraction (author, date, tags)
 - Code block extraction with language detection
@@ -401,33 +431,40 @@ Add intelligent content extraction:
 ## Timeline and Priorities
 
 ### Week 1
+
 - Phase 1: Immediate Fixes (High Priority)
 - Phase 2: Packaging and Distribution (High Priority)
 
 ### Week 2
+
 - Phase 3: Testing Improvements (Medium Priority)
 - Phase 5: Documentation Overhaul (Medium Priority)
 
 ### Week 3
+
 - Phase 4: Feature Enhancements (Medium Priority)
 - Phase 6: Docker and CI/CD (Low Priority)
 
 ### Week 4+
+
 - Phase 7: Advanced Features (Low Priority)
 
 ## Success Metrics
 
 1. **Stability**
+
    - Zero installation failures
    - 95%+ test coverage
    - No critical bugs in production
 
-2. **Elegance**
+1. **Elegance**
+
    - Clean, well-documented code
    - Consistent coding style
    - Intuitive API design
 
-3. **Deployability**
+1. **Deployability**
+
    - One-command installation: `pip install mkdocs-text-export-plugin`
    - Docker support for complex environments
    - Clear upgrade path between versions
@@ -435,14 +472,17 @@ Add intelligent content extraction:
 ## Risks and Mitigation
 
 1. **Breaking Changes**
+
    - Risk: Updates might break existing installations
    - Mitigation: Semantic versioning, deprecation warnings, migration guide
 
-2. **Performance Impact**
+1. **Performance Impact**
+
    - Risk: New features might slow down builds
    - Mitigation: Performance benchmarks, optional features, parallel processing
 
-3. **Maintenance Burden**
+1. **Maintenance Burden**
+
    - Risk: Too many features increase maintenance
    - Mitigation: Good test coverage, clear documentation, community contributions
 

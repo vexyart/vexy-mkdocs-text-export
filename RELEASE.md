@@ -11,8 +11,8 @@ The project uses git tags for versioning and automated CI/CD pipelines for relea
 ### How Versioning Works
 
 1. **Git Tags**: Release versions are determined by git tags in the format `vX.Y.Z` (e.g., `v1.2.3`)
-2. **Dynamic Versioning**: The `version.py` script automatically determines the current version based on git tags
-3. **Development Versions**: Between releases, versions have `-dev.N+hash` suffix (e.g., `1.2.3-dev.5+abc123`)
+1. **Dynamic Versioning**: The `version.py` script automatically determines the current version based on git tags
+1. **Development Versions**: Between releases, versions have `-dev.N+hash` suffix (e.g., `1.2.3-dev.5+abc123`)
 
 ### Version Detection Logic
 
@@ -71,8 +71,8 @@ pytest -v                          # Unit tests
 ### 1. Prepare for Release
 
 1. Ensure all changes are committed and pushed
-2. Update `CHANGELOG.md` with release notes
-3. Run tests to ensure everything works:
+1. Update `CHANGELOG.md` with release notes
+1. Run tests to ensure everything works:
    ```bash
    ./scripts/test.sh
    ```
@@ -94,11 +94,11 @@ git push origin v1.2.3
 When a tag is pushed, GitHub Actions automatically:
 
 1. **Runs tests** on multiple platforms (Ubuntu, Windows, macOS) and Python versions (3.10, 3.11, 3.12)
-2. **Builds packages** (source and wheel distributions)
-3. **Creates GitHub release** with:
+1. **Builds packages** (source and wheel distributions)
+1. **Creates GitHub release** with:
    - Release notes
    - Built packages as attachments
-4. **Publishes to PyPI** (if configured)
+1. **Publishes to PyPI** (if configured)
 
 ### 4. Manual Release (Alternative)
 
@@ -120,11 +120,13 @@ If you prefer manual release:
 ### CI/CD Pipeline (`.github/workflows/ci.yml`)
 
 Triggers on:
+
 - Push to main/master branch
 - Pull requests
 - Release events
 
 Features:
+
 - Multi-platform testing (Ubuntu, Windows, macOS)
 - Multi-Python version testing (3.10, 3.11, 3.12)
 - Code quality checks (black, flake8, mypy)
@@ -133,9 +135,11 @@ Features:
 ### Release Pipeline (`.github/workflows/release.yml`)
 
 Triggers on:
+
 - Git tag push (format: `v*`)
 
 Features:
+
 - Complete test suite
 - Package building
 - GitHub release creation
@@ -146,21 +150,22 @@ Features:
 ### Setup
 
 1. Create a PyPI account and API token
-2. Add the token as a GitHub secret named `PYPI_API_TOKEN`
-3. Alternatively, configure trusted publishing (recommended)
+1. Add the token as a GitHub secret named `PYPI_API_TOKEN`
+1. Alternatively, configure trusted publishing (recommended)
 
 ### Trusted Publishing (Recommended)
 
 1. Go to PyPI project settings
-2. Configure GitHub Actions as a trusted publisher
-3. Remove the `password` line from the release workflow
-4. Uncomment the `attestations: true` line
+1. Configure GitHub Actions as a trusted publisher
+1. Remove the `password` line from the release workflow
+1. Uncomment the `attestations: true` line
 
 ## Scripts
 
 ### `scripts/test.sh`
 
 Runs the complete test suite:
+
 - Code formatting check (black)
 - Linting (flake8)
 - Type checking (mypy)
@@ -169,6 +174,7 @@ Runs the complete test suite:
 ### `scripts/build.sh`
 
 Builds the package:
+
 - Installs dependencies
 - Builds source and wheel distributions
 - Places results in `dist/`
@@ -176,6 +182,7 @@ Builds the package:
 ### `scripts/release.sh`
 
 Prepares and executes a release:
+
 - Checks for clean working directory
 - Verifies this is a release version
 - Runs tests
@@ -187,11 +194,13 @@ Prepares and executes a release:
 ### Version Detection Issues
 
 Check version detection:
+
 ```bash
 python version.py
 ```
 
 Common issues:
+
 - Not in a git repository
 - No git tags exist
 - Git not available in PATH
@@ -199,14 +208,16 @@ Common issues:
 ### Build Issues
 
 1. Ensure all dependencies are installed:
+
    ```bash
    pip install -r requirements.txt
    pip install -r requirements-dev.txt
    ```
 
-2. Check for Python version compatibility (3.10+)
+1. Check for Python version compatibility (3.10+)
 
-3. Verify git repository status:
+1. Verify git repository status:
+
    ```bash
    git status
    git describe --tags --long --dirty
@@ -215,16 +226,16 @@ Common issues:
 ### Release Issues
 
 1. **"Not a release version"**: You're not on a git tag. Create and checkout a tag first.
-2. **"Working directory not clean"**: Commit or stash changes before releasing.
-3. **Tests failing**: Fix test failures before proceeding with release.
+1. **"Working directory not clean"**: Commit or stash changes before releasing.
+1. **Tests failing**: Fix test failures before proceeding with release.
 
 ## Best Practices
 
 1. **Always run tests** before creating a release tag
-2. **Update CHANGELOG.md** with each release
-3. **Use semantic versioning** for tags
-4. **Test on multiple platforms** before releasing
-5. **Keep dependencies up to date** in requirements files
+1. **Update CHANGELOG.md** with each release
+1. **Use semantic versioning** for tags
+1. **Test on multiple platforms** before releasing
+1. **Keep dependencies up to date** in requirements files
 
 ## Example Release Workflow
 
@@ -249,6 +260,7 @@ git push origin v1.2.3
 ```
 
 The tag push triggers the release pipeline, which will:
+
 - Run tests on all platforms
 - Build packages
 - Create GitHub release

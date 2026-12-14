@@ -1,4 +1,5 @@
 <!-- this_file: README.md -->
+
 # vexy-mkdocs-text-export
 
 **Your MkDocs site, as plain text. Grep-friendly.**
@@ -89,11 +90,11 @@ mkdocs build                        # exports skipped
 After writing each text file, the plugin adds a "download as text" link to the
 page. How it does so depends on the theme:
 
-| Theme | Link placement |
-|---|---|
-| `mkdocs`, `basic`, other | invisible `<head>` alternate link |
-| `mkdocs-material` | visible download button in the article header |
-| `cinder` | visible "Open text" link in the footer |
+| Theme                    | Link placement                                |
+| ------------------------ | --------------------------------------------- |
+| `mkdocs`, `basic`, other | invisible `<head>` alternate link             |
+| `mkdocs-material`        | visible download button in the article header |
+| `cinder`                 | visible "Open text" link in the footer        |
 
 To control placement yourself, point `theme_handler_path` at a Python module that
 exposes `modify_html(html, href) -> str`. See the

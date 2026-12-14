@@ -1,3 +1,8 @@
+---
+this_file: src_docs/md/installation.md
+tags: [Installation]
+---
+
 # Installation
 
 ## Requirements
@@ -21,8 +26,8 @@ uv pip install vexy-mkdocs-text-export
 ```
 
 !!! note
-    If PyPI does not list the package yet, install it from GitHub instead:
-    `pip install "git+https://github.com/vexyart/vexy-mkdocs-text-export"`.
+If PyPI does not list the package yet, install it from GitHub instead:
+`pip install "git+https://github.com/vexyart/vexy-mkdocs-text-export"`.
 
 To run a one-off build without installing anything into your environment:
 
@@ -34,18 +39,18 @@ uvx --with vexy-mkdocs-text-export mkdocs build
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-mkdocs-text-export.git
-    cd vexy-mkdocs-text-export
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-mkdocs-text-export.git
+   cd vexy-mkdocs-text-export
+   ```
 
-2. Install the package in editable mode, with the development tools:
+1. Install the package in editable mode, with the development tools:
 
-    ```bash
-    uv venv --python 3.12
-    source .venv/bin/activate
-    uv pip install -e ".[dev]"
-    ```
+   ```bash
+   uv venv --python 3.12
+   source .venv/bin/activate
+   uv pip install -e ".[dev]"
+   ```
 
 The package version comes from the latest `vX.Y.Z` git tag (through
 `hatch-vcs`). A clone without tags gets a development version string.

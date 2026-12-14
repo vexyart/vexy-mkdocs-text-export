@@ -1,3 +1,8 @@
+---
+this_file: src_docs/md/troubleshooting.md
+tags: [Troubleshooting]
+---
+
 # Troubleshooting
 
 ## No text files appear
@@ -7,10 +12,10 @@ Check these causes in order.
 1. **The plugin is not in the `plugins` list.** Run `mkdocs build` and look for
    `.txt` files next to the `.html` files in `site/`. If there are none, check
    that `mkdocs.yml` lists `text-export` under `plugins`.
-2. **`enabled_if_env` is set.** The build prints
+1. **`enabled_if_env` is set.** The build prints
    `Text export is disabled (set environment variable <NAME> to 1 to enable)`.
    Set the variable to exactly `1`: `<NAME>=1 mkdocs build`.
-3. **You are looking for the wrong file name.** The text file is named after the
+1. **You are looking for the wrong file name.** The text file is named after the
    source file. `docs/guide/setup.md` produces
    `site/guide/setup/setup.txt`, not `site/guide/setup/index.txt`.
 

@@ -9,10 +9,10 @@ For each page in the navigation, the plugin writes one file into the folder that
 holds the page's HTML. The file name is the source file name with a new
 extension:
 
-| Source file | HTML file (`use_directory_urls: true`) | Text file |
-|---|---|---|
-| `docs/index.md` | `site/index.html` | `site/index.txt` |
-| `docs/guide/setup.md` | `site/guide/setup/index.html` | `site/guide/setup/setup.txt` |
+| Source file           | HTML file (`use_directory_urls: true`) | Text file                    |
+| --------------------- | -------------------------------------- | ---------------------------- |
+| `docs/index.md`       | `site/index.html`                      | `site/index.txt`             |
+| `docs/guide/setup.md` | `site/guide/setup/index.html`          | `site/guide/setup/setup.txt` |
 
 With `markdown: true`, the extension is `.md` instead of `.txt`.
 
@@ -106,14 +106,14 @@ In Markdown mode the plugin:
 - uses `-` for bullet list items.
 
 !!! note
-    With `use_directory_urls: true` (the MkDocs default), MkDocs writes page links
-    as folder URLs such as `guide/setup/`. Those links do not end in `.html`, so
-    the `.md` rewrite does not apply to them.
+With `use_directory_urls: true` (the MkDocs default), MkDocs writes page links
+as folder URLs such as `guide/setup/`. Those links do not end in `.html`, so
+the `.md` rewrite does not apply to them.
 
 !!! warning
-    Image paths in Markdown output point to the build machine's file system, for
-    example `/home/runner/work/site/logo.png`. If you publish the `.md` files,
-    rewrite those paths afterwards.
+Image paths in Markdown output point to the build machine's file system, for
+example `/home/runner/work/site/logo.png`. If you publish the `.md` files,
+rewrite those paths afterwards.
 
 ## Elements that become plain text
 

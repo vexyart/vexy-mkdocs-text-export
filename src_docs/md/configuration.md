@@ -1,3 +1,8 @@
+---
+this_file: src_docs/md/configuration.md
+tags: [Configuration]
+---
+
 # Configuration
 
 Configure the plugin under the `text-export` key in the `plugins` list of
@@ -21,18 +26,18 @@ plugins:
 
 ## Options
 
-| Option | Type | Default | Effect |
-|---|---|---|---|
-| `markdown` | bool | `false` | Write Markdown (`.md`) instead of plain text (`.txt`). |
-| `kill_tags` | list of str | `[]` | CSS selectors. Matching elements and their content are removed before conversion. |
-| `open_quote` | str | `“` | Text written in place of an opening `<q>` tag. |
-| `close_quote` | str | `”` | Text written in place of a closing `</q>` tag. |
-| `default_image_alt` | str | `""` | Markdown mode only: text used as the alt text of images that have none. |
-| `hide_strikethrough` | bool | `false` | Passed to `html2text`. Has no visible effect on MkDocs output; see below. |
-| `plain_tables` | bool | `false` | Accepted but not used; see below. |
-| `theme_handler_path` | str | `""` | Path to a Python file that adds the link to the text file. See [Theme handlers](theme-handlers.md). |
-| `enabled_if_env` | str | `null` | Name of an environment variable. The plugin runs only when that variable equals `1`. |
-| `verbose` | bool | `false` | Set the plugin's log level to `DEBUG` instead of `ERROR`. |
+| Option               | Type        | Default | Effect                                                                                              |
+| -------------------- | ----------- | ------- | --------------------------------------------------------------------------------------------------- |
+| `markdown`           | bool        | `false` | Write Markdown (`.md`) instead of plain text (`.txt`).                                              |
+| `kill_tags`          | list of str | `[]`    | CSS selectors. Matching elements and their content are removed before conversion.                   |
+| `open_quote`         | str         | `“`     | Text written in place of an opening `<q>` tag.                                                      |
+| `close_quote`        | str         | `”`     | Text written in place of a closing `</q>` tag.                                                      |
+| `default_image_alt`  | str         | `""`    | Markdown mode only: text used as the alt text of images that have none.                             |
+| `hide_strikethrough` | bool        | `false` | Passed to `html2text`. Has no visible effect on MkDocs output; see below.                           |
+| `plain_tables`       | bool        | `false` | Accepted but not used; see below.                                                                   |
+| `theme_handler_path` | str         | `""`    | Path to a Python file that adds the link to the text file. See [Theme handlers](theme-handlers.md). |
+| `enabled_if_env`     | str         | `null`  | Name of an environment variable. The plugin runs only when that variable equals `1`.                |
+| `verbose`            | bool        | `false` | Set the plugin's log level to `DEBUG` instead of `ERROR`.                                           |
 
 ## `markdown`
 
@@ -42,13 +47,13 @@ without its extension.
 
 The two modes differ in what they keep:
 
-| Element | Plain text | Markdown |
-|---|---|---|
-| Bold and italic | Markers removed | `**bold**`, `_italic_` |
-| Links | Link text only | `[text](<url>)`, with `.html` targets changed to `.md` |
-| Images | Removed | `![alt](absolute path)` |
-| Tables | Pipe-separated rows | Padded Markdown tables |
-| Code blocks | Indented text | Wrapped in `[code]` and `[/code]` |
+| Element         | Plain text          | Markdown                                               |
+| --------------- | ------------------- | ------------------------------------------------------ |
+| Bold and italic | Markers removed     | `**bold**`, `_italic_`                                 |
+| Links           | Link text only      | `[text](<url>)`, with `.html` targets changed to `.md` |
+| Images          | Removed             | `![alt](absolute path)`                                |
+| Tables          | Pipe-separated rows | Padded Markdown tables                                 |
+| Code blocks     | Indented text       | Wrapped in `[code]` and `[/code]`                      |
 
 [Output format](output.md) shows real examples of both modes.
 

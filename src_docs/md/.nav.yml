@@ -1,0 +1,14 @@
+# this_file: src_docs/md/.nav.yml
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick start: quickstart.md
+  - Configuration: configuration.md
+  - Output format: output.md
+  - Theme handlers: theme-handlers.md
+  - Architecture: architecture.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+  - Topics: topics.md
+  - Source API: source-api.md

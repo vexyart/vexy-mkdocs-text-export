@@ -41,12 +41,12 @@ tables kept as Markdown.
 ## How the conversion works
 
 1. MkDocs renders the page to HTML.
-2. The plugin passes the whole HTML document to
+1. The plugin passes the whole HTML document to
    [`html22text`](https://pypi.org/project/html22text/), which removes the
    tags you list in `kill_tags` and converts the rest with
    [`html2text`](https://pypi.org/project/html2text/).
-3. The plugin writes the result next to the page.
-4. A theme handler inserts a link to the result into the page HTML. The link is
+1. The plugin writes the result next to the page.
+1. A theme handler inserts a link to the result into the page HTML. The link is
    a hidden `<link rel="alternate">` for most themes, and a visible button or
    link for `material` and `cinder`.
 

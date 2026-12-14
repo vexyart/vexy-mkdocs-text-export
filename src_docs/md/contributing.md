@@ -4,19 +4,19 @@
 
 1. Clone the repository and enter it:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-mkdocs-text-export.git
-    cd vexy-mkdocs-text-export
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-mkdocs-text-export.git
+   cd vexy-mkdocs-text-export
+   ```
 
-2. Create a virtual environment and install the package with its development
+1. Create a virtual environment and install the package with its development
    tools (`pytest`, `pytest-cov`, `ruff`, `mypy`, `mkdocs-material`):
 
-    ```bash
-    uv venv --python 3.12
-    source .venv/bin/activate
-    uv pip install -e ".[dev]"
-    ```
+   ```bash
+   uv venv --python 3.12
+   source .venv/bin/activate
+   uv pip install -e ".[dev]"
+   ```
 
 ## Run the checks
 
@@ -28,10 +28,10 @@ mypy mkdocs_text_export_plugin
 
 The tests live in `tests/`:
 
-| File | What it covers |
-|---|---|
-| `tests/test_plugin.py` | The plugin's build events and options |
-| `tests/test_themes.py` | Every built-in theme handler and handler selection |
+| File                        | What it covers                                                        |
+| --------------------------- | --------------------------------------------------------------------- |
+| `tests/test_plugin.py`      | The plugin's build events and options                                 |
+| `tests/test_themes.py`      | Every built-in theme handler and handler selection                    |
 | `tests/test_integration.py` | A real `mkdocs build` that checks the text file and the injected link |
 
 CI (`.github/workflows/ci.yml`) runs the tests on Python 3.12 and 3.13 on Linux
@@ -75,9 +75,9 @@ and commits it on every push to `main` that changes `src_docs/`.
 
 1. `uvx gitnextver` commits pending changes, creates the next `vX.Y.Z` tag and
    pushes both.
-2. `./build.sh package` builds the wheel and the source distribution from that
+1. `./build.sh package` builds the wheel and the source distribution from that
    tag.
-3. `uv publish dist/*` uploads them to PyPI. It needs `UV_PUBLISH_TOKEN` or
+1. `uv publish dist/*` uploads them to PyPI. It needs `UV_PUBLISH_TOKEN` or
    another `uv publish` credential.
 
 Pushing the tag also starts `.github/workflows/release.yml`, which builds the
