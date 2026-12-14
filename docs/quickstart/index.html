@@ -61,6 +61,8 @@
       
     
     
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -648,6 +650,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -769,23 +825,25 @@ writes.</p>
 </ul>
 <h2 id="add-the-plugin">Add the plugin<a class="headerlink" href="#add-the-plugin" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Open <code>mkdocs.yml</code>.</li>
+<li>
+<p>Open <code>mkdocs.yml</code>.</p>
+</li>
 <li>
 <p>Add <code>text-export</code> to the <code>plugins</code> list. Put it last, so it sees the HTML
    after every other plugin has changed it:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">plugins</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text-export</span>
 </code></pre></div>
 <p>When you add a <code>plugins</code> list, MkDocs no longer enables <code>search</code> for you,
-so keep <code>search</code> in the list if you want it.</p>
-</li>
-<li>
-<p>Build the site:</p>
+   so keep <code>search</code> in the list if you want it.</p>
+<ol>
+<li>Build the site:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdocs<span class="w"> </span>build
 </code></pre></div>
-</li>
-</ol>
 <p>MkDocs writes the site into <code>site/</code>, and the plugin adds one <code>.txt</code> file per page.</p>
 <h2 id="follow-one-page-through-the-build">Follow one page through the build<a class="headerlink" href="#follow-one-page-through-the-build" title="Permanent link">&para;</a></h2>
 <p>Say <code>docs/index.md</code> contains:</p>
@@ -869,6 +927,17 @@ and does nothing else.</p>
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 

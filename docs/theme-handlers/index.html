@@ -61,6 +61,8 @@
       
     
     
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -660,6 +662,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -827,10 +883,10 @@ and uses <code>generic</code>. The message is printed outside the MkDocs logger,
 not count as a warning in <code>mkdocs build --strict</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
+</div>
 <p>The package also contains <code>themes/basictheme.py</code>, which adds the same head
 link. A theme named <code>basic</code> looks for <code>themes/basic.py</code>, does not find it,
 and ends up with <code>generic</code>, so the result is the same.</p>
-</div>
 <h3 id="the-material-button">The <code>material</code> button<a class="headerlink" href="#the-material-button" title="Permanent link">&para;</a></h3>
 <p>The <code>material</code> handler inserts this element right after the opening
 <code>&lt;article class="md-content__inner md-typeset"&gt;</code> tag:</p>
@@ -856,8 +912,8 @@ If the page has no <code>&lt;footer&gt;</code>, nothing is added.</p>
 plugin never calls it, so a custom handler does not need it.</p>
 <h3 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Create a file in your project, for example <code>text_link.py</code>:</p>
+<li>Create a file in your project, for example <code>text_link.py</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bs4</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeautifulSoup</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -874,19 +930,17 @@ plugin never calls it, so a custom handler does not need it.</p>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">soup</span><span class="p">)</span>
 </code></pre></div>
 <p><code>beautifulsoup4</code> is already installed, because the plugin depends on it.</p>
-</li>
-<li>
-<p>Point <code>theme_handler_path</code> at the file:</p>
+<ol>
+<li>Point <code>theme_handler_path</code> at the file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">plugins</span><span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">text-export</span><span class="p">:</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">      </span><span class="nt">theme_handler_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text_link.py</span>
 </code></pre></div>
-</li>
-<li>
-<p>Run <code>mkdocs build</code> from the folder that contains <code>text_link.py</code>. The path is
+<ol>
+<li>Run <code>mkdocs build</code> from the folder that contains <code>text_link.py</code>. The path is
    resolved against the current working directory, not against the location of
-   <code>mkdocs.yml</code>.</p>
-</li>
+   <code>mkdocs.yml</code>.</li>
 </ol>
 <p>Each built page now ends with a "Plain-text version" link.</p>
 <h3 id="how-a-custom-handler-is-loaded">How a custom handler is loaded<a class="headerlink" href="#how-a-custom-handler-is-loaded" title="Permanent link">&para;</a></h3>
@@ -908,6 +962,17 @@ plugin never calls it, so a custom handler does not need it.</p>
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
